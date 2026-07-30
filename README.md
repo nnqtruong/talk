@@ -21,8 +21,8 @@ so nothing can silently bill outside your plans.
 
 ## Install
 
-1. Download the `.vsix` and `SHA256SUMS.txt` from the private GitHub Release
-   (or receive them directly from the owner). Verify:
+1. Download the `.vsix` and `SHA256SUMS.txt` from the
+   [GitHub Releases page](https://github.com/nnqtruong/talk/releases). Verify:
    `shasum -a 256 -c SHA256SUMS.txt`.
 2. VS Code → Extensions view → “···” menu → **Install from VSIX…** — or
    `code --install-extension duet-conversations-<version>.vsix`.
@@ -89,6 +89,12 @@ Desktop VS Code only; external Python and vendor CLIs required; one ask at a
 time (serialized queue); Codex does not stream; history is stored locally and
 unredacted with no retention automation; no auto-update — releases are manual
 VSIX installs; no Marketplace listing.
+
+## License and contributing
+
+MIT — see [LICENSE](LICENSE). If something breaks or could be better, please
+[open an issue](https://github.com/nnqtruong/talk/issues); that is the front
+door for improvements.
 
 ## Development
 

@@ -1,8 +1,8 @@
 name: release
 
-# Manually approved, tag-driven private release (#11). Packages the exact
-# tested commit, attaches the VSIX and its SHA-256 to a private GitHub
-# Release. Never publishes to the Marketplace.
+# Manually approved, tag-driven release (#11). Packages the exact tested
+# commit, attaches the VSIX and its SHA-256 to a draft GitHub Release for the
+# owner to publish. Never publishes to the Marketplace.
 
 on:
   workflow_dispatch:
@@ -36,7 +36,7 @@ jobs:
       - run: node scripts/audit-vsix.mjs *.vsix
       - name: Checksum
         run: shasum -a 256 *.vsix | tee SHA256SUMS.txt
-      - name: Create private release (draft — owner publishes)
+      - name: Create release (draft — owner publishes)
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ inputs.tag }}
@@ -46,7 +46,7 @@ jobs:
             *.vsix
             SHA256SUMS.txt
           body: |
-            Private Duet VSIX for the tag `${{ inputs.tag }}` (commit ${{ github.sha }}).
+            Duet VSIX for the tag `${{ inputs.tag }}` (commit ${{ github.sha }}).
 
             Install: VS Code → Extensions → “…” → Install from VSIX, or
             `code --install-extension <file>.vsix`. Verify the SHA-256 first.
