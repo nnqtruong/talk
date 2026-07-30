@@ -1,0 +1,15 @@
+{"dir": "out", "t": 75, "msg": {"event": "ready", "protocolVersion": 1, "protocolStatus": "draft", "backendVersion": "0.1.0", "capabilities": ["ask", "cancel", "cancelAck", "attach", "reset", "forget", "sessions", "probe", "ping", "statusModel", "dataRoot", "providerVersions"], "fake": true, "providers": {"claude": {"path": "", "version": "", "auth": {"supported": false}, "isolationMissing": []}, "codex": {"path": "", "version": "", "auth": {"supported": false}}}, "cwd": "/Users/nguyentruong/dUET/talk", "dataRoot": "/private/var/folders/j5/xgvw0h2n5vl191j6mlxsgttc0000gn/T/tmpwd2m00qc", "sessionsDir": "/private/var/folders/j5/xgvw0h2n5vl191j6mlxsgttc0000gn/T/tmpwd2m00qc/sessions", "syncWarning": ""}}
+{"dir": "in", "t": 90, "msg": {"id": 1, "cmd": "ask", "conversationId": "a", "question": "[[slow:Fable]] slow one", "settings": {"profile": "general", "rounds": 0, "mode": "dialogue", "turns": 1, "first": "fable"}}}
+{"dir": "out", "t": 91, "msg": {"id": 1, "event": "start", "calls": 1, "plan": "dialogue, 1 turns, fable opens", "profile": "general", "personas": true, "fable": {"model": "config", "effort": "config"}, "sol": {"model": "config", "effort": "config"}, "conversationId": "a"}}
+{"dir": "out", "t": 91, "msg": {"id": 1, "event": "stage", "stage": "Turn 1", "status": "Fable, turn 1 of 1", "speaker": "Fable", "conversationId": "a"}}
+{"dir": "in", "t": 116, "msg": {"id": 2, "cmd": "ask", "conversationId": "b", "question": "queued behind", "settings": {"profile": "general", "rounds": 0}}}
+{"dir": "out", "t": 117, "msg": {"event": "queued", "id": 2, "conversationId": "b", "position": 1}}
+{"dir": "in", "t": 144, "msg": {"id": 3, "cmd": "cancel", "target": 2}}
+{"dir": "out", "t": 144, "msg": {"id": 2, "conversationId": "b", "event": "done", "status": "cancelled", "calls": 0, "cost": 0, "seconds": 0}}
+{"dir": "out", "t": 144, "msg": {"event": "cancelAck", "target": 2, "result": "signalled", "conversationId": "default", "id": 3}}
+{"dir": "in", "t": 170, "msg": {"id": 4, "cmd": "cancel", "target": 1}}
+{"dir": "out", "t": 170, "msg": {"event": "cancelAck", "target": 1, "result": "signalled", "conversationId": "default", "id": 4}}
+{"dir": "out", "t": 194, "msg": {"id": 1, "event": "error", "code": "provider", "message": "Fable: interrupted", "speaker": "Fable", "conversationId": "a"}}
+{"dir": "out", "t": 194, "msg": {"id": 1, "event": "done", "status": "cancelled", "calls": 1, "cost": 0.0, "seconds": 0.1, "conversationId": "a"}}
+{"dir": "in", "t": 194, "msg": {"id": 5, "cmd": "cancel", "target": 1}}
+{"dir": "out", "t": 194, "msg": {"event": "cancelAck", "target": 1, "result": "alreadyTerminal", "conversationId": "default", "id": 5}}

@@ -1,0 +1,228 @@
+{"dir": "out", "t": 107, "msg": {"event": "ready", "protocolVersion": 1, "protocolStatus": "draft", "backendVersion": "0.1.0", "capabilities": ["ask", "cancel", "cancelAck", "attach", "reset", "forget", "sessions", "probe", "ping", "statusModel", "dataRoot", "providerVersions"], "fake": true, "providers": {"claude": {"path": "", "version": "", "auth": {"supported": false}, "isolationMissing": []}, "codex": {"path": "", "version": "", "auth": {"supported": false}}}, "cwd": "/Users/nguyentruong/dUET/talk", "dataRoot": "/private/var/folders/j5/xgvw0h2n5vl191j6mlxsgttc0000gn/T/tmpwju545fj", "sessionsDir": "/private/var/folders/j5/xgvw0h2n5vl191j6mlxsgttc0000gn/T/tmpwju545fj/sessions", "syncWarning": ""}}
+{"dir": "in", "t": 115, "msg": {"id": 1, "cmd": "ask", "conversationId": "c", "question": "What should we build first? Trả lời ngắn 👍", "settings": {"profile": "general", "rounds": 1}}}
+{"dir": "out", "t": 119, "msg": {"id": 1, "event": "start", "calls": 4, "plan": "parallel, 1 exchange(s)", "profile": "general", "personas": true, "fable": {"model": "config", "effort": "config"}, "sol": {"model": "config", "effort": "config"}, "conversationId": "c"}}
+{"dir": "out", "t": 119, "msg": {"id": 1, "event": "stage", "stage": "Independent answer", "status": "both answering independently", "conversationId": "c"}}
+{"dir": "out", "t": 119, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "_Fable's ", "conversationId": "c"}}
+{"dir": "out", "t": 119, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "_Sol's ", "conversationId": "c"}}
+{"dir": "out", "t": 124, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "independent ", "conversationId": "c"}}
+{"dir": "out", "t": 124, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "independent ", "conversationId": "c"}}
+{"dir": "out", "t": 129, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "answer._\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 129, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "answer._\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 134, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "I'd ", "conversationId": "c"}}
+{"dir": "out", "t": 134, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "I'd ", "conversationId": "c"}}
+{"dir": "out", "t": 139, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "extract ", "conversationId": "c"}}
+{"dir": "out", "t": 139, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "extract ", "conversationId": "c"}}
+{"dir": "out", "t": 143, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 143, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 148, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "module ", "conversationId": "c"}}
+{"dir": "out", "t": 148, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "module ", "conversationId": "c"}}
+{"dir": "out", "t": 153, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "behind ", "conversationId": "c"}}
+{"dir": "out", "t": 153, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "behind ", "conversationId": "c"}}
+{"dir": "out", "t": 158, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "an ", "conversationId": "c"}}
+{"dir": "out", "t": 158, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "an ", "conversationId": "c"}}
+{"dir": "out", "t": 163, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "adapter ", "conversationId": "c"}}
+{"dir": "out", "t": 163, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "adapter ", "conversationId": "c"}}
+{"dir": "out", "t": 168, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "rather ", "conversationId": "c"}}
+{"dir": "out", "t": 168, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "rather ", "conversationId": "c"}}
+{"dir": "out", "t": 174, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "than ", "conversationId": "c"}}
+{"dir": "out", "t": 174, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "than ", "conversationId": "c"}}
+{"dir": "out", "t": 179, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "standing ", "conversationId": "c"}}
+{"dir": "out", "t": 179, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "standing ", "conversationId": "c"}}
+{"dir": "out", "t": 184, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "up ", "conversationId": "c"}}
+{"dir": "out", "t": 184, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "up ", "conversationId": "c"}}
+{"dir": "out", "t": 188, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "a ", "conversationId": "c"}}
+{"dir": "out", "t": 188, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "a ", "conversationId": "c"}}
+{"dir": "out", "t": 193, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "new ", "conversationId": "c"}}
+{"dir": "out", "t": 193, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "new ", "conversationId": "c"}}
+{"dir": "out", "t": 198, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "service ", "conversationId": "c"}}
+{"dir": "out", "t": 198, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "service ", "conversationId": "c"}}
+{"dir": "out", "t": 203, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "immediately, ", "conversationId": "c"}}
+{"dir": "out", "t": 203, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "immediately, ", "conversationId": "c"}}
+{"dir": "out", "t": 208, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "because ", "conversationId": "c"}}
+{"dir": "out", "t": 208, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "because ", "conversationId": "c"}}
+{"dir": "out", "t": 213, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 213, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 218, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "boundary ", "conversationId": "c"}}
+{"dir": "out", "t": 218, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "boundary ", "conversationId": "c"}}
+{"dir": "out", "t": 223, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 223, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 228, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "untested.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 228, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "untested.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 234, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "**Assuming** ", "conversationId": "c"}}
+{"dir": "out", "t": 234, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "**Assuming** ", "conversationId": "c"}}
+{"dir": "out", "t": 239, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "peak ", "conversationId": "c"}}
+{"dir": "out", "t": 239, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "peak ", "conversationId": "c"}}
+{"dir": "out", "t": 244, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "write ", "conversationId": "c"}}
+{"dir": "out", "t": 244, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "write ", "conversationId": "c"}}
+{"dir": "out", "t": 249, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "volume ", "conversationId": "c"}}
+{"dir": "out", "t": 249, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "volume ", "conversationId": "c"}}
+{"dir": "out", "t": 254, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 254, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 259, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "around ", "conversationId": "c"}}
+{"dir": "out", "t": 259, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "around ", "conversationId": "c"}}
+{"dir": "out", "t": 263, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "400 ", "conversationId": "c"}}
+{"dir": "out", "t": 263, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "400 ", "conversationId": "c"}}
+{"dir": "out", "t": 268, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "rps ", "conversationId": "c"}}
+{"dir": "out", "t": 268, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "rps ", "conversationId": "c"}}
+{"dir": "out", "t": 273, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "- ", "conversationId": "c"}}
+{"dir": "out", "t": 273, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "- ", "conversationId": "c"}}
+{"dir": "out", "t": 278, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "I ", "conversationId": "c"}}
+{"dir": "out", "t": 278, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "I ", "conversationId": "c"}}
+{"dir": "out", "t": 283, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "have ", "conversationId": "c"}}
+{"dir": "out", "t": 283, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "have ", "conversationId": "c"}}
+{"dir": "out", "t": 288, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "not ", "conversationId": "c"}}
+{"dir": "out", "t": 288, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "not ", "conversationId": "c"}}
+{"dir": "out", "t": 293, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "verified ", "conversationId": "c"}}
+{"dir": "out", "t": 293, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "verified ", "conversationId": "c"}}
+{"dir": "out", "t": 298, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "this ", "conversationId": "c"}}
+{"dir": "out", "t": 298, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "this ", "conversationId": "c"}}
+{"dir": "out", "t": 303, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "- ", "conversationId": "c"}}
+{"dir": "out", "t": 303, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "- ", "conversationId": "c"}}
+{"dir": "out", "t": 308, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "a ", "conversationId": "c"}}
+{"dir": "out", "t": 308, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "a ", "conversationId": "c"}}
+{"dir": "out", "t": 313, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "single-writer ", "conversationId": "c"}}
+{"dir": "out", "t": 313, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "single-writer ", "conversationId": "c"}}
+{"dir": "out", "t": 318, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "cutover ", "conversationId": "c"}}
+{"dir": "out", "t": 318, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "cutover ", "conversationId": "c"}}
+{"dir": "out", "t": 323, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 323, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 328, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 328, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 333, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "main ", "conversationId": "c"}}
+{"dir": "out", "t": 333, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "main ", "conversationId": "c"}}
+{"dir": "out", "t": 338, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "risk.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 338, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "risk.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 343, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "_(canned ", "conversationId": "c"}}
+{"dir": "out", "t": 343, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "_(canned ", "conversationId": "c"}}
+{"dir": "out", "t": 348, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "text ", "conversationId": "c"}}
+{"dir": "out", "t": 348, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "text ", "conversationId": "c"}}
+{"dir": "out", "t": 353, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "from ", "conversationId": "c"}}
+{"dir": "out", "t": 353, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "from ", "conversationId": "c"}}
+{"dir": "out", "t": 358, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "--fake; ", "conversationId": "c"}}
+{"dir": "out", "t": 358, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "--fake; ", "conversationId": "c"}}
+{"dir": "out", "t": 363, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "no ", "conversationId": "c"}}
+{"dir": "out", "t": 363, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "no ", "conversationId": "c"}}
+{"dir": "out", "t": 368, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "model ", "conversationId": "c"}}
+{"dir": "out", "t": 368, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "model ", "conversationId": "c"}}
+{"dir": "out", "t": 373, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "was ", "conversationId": "c"}}
+{"dir": "out", "t": 373, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "was ", "conversationId": "c"}}
+{"dir": "out", "t": 377, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "called)_", "conversationId": "c"}}
+{"dir": "out", "t": 377, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "called)_", "conversationId": "c"}}
+{"dir": "out", "t": 382, "msg": {"id": 1, "event": "message", "speaker": "Fable", "stage": "Independent answer", "text": "_Fable's independent answer._\n\nI'd extract the module behind an adapter rather than standing up a new service immediately, because the boundary is untested.\n\n**Assuming** peak write volume is around 400 rps - I have not verified this - a single-writer cutover is the main risk.\n\n_(canned text from --fake; no model was called)_", "narration": [], "full": "_Fable's independent answer._\n\nI'd extract the module behind an adapter rather than standing up a new service immediately, because the boundary is untested.\n\n**Assuming** peak write volume is around 400 rps - I have not verified this - a single-writer cutover is the main risk.\n\n_(canned text from --fake; no model was called)_", "cost": null, "model": "fake", "tokens": null, "conversationId": "c"}}
+{"dir": "out", "t": 382, "msg": {"id": 1, "event": "message", "speaker": "Sol", "stage": "Independent answer", "text": "_Sol's independent answer._\n\nI'd extract the module behind an adapter rather than standing up a new service immediately, because the boundary is untested.\n\n**Assuming** peak write volume is around 400 rps - I have not verified this - a single-writer cutover is the main risk.\n\n_(canned text from --fake; no model was called)_", "narration": [], "full": "_Sol's independent answer._\n\nI'd extract the module behind an adapter rather than standing up a new service immediately, because the boundary is untested.\n\n**Assuming** peak write volume is around 400 rps - I have not verified this - a single-writer cutover is the main risk.\n\n_(canned text from --fake; no model was called)_", "cost": null, "model": "fake", "tokens": null, "conversationId": "c"}}
+{"dir": "out", "t": 382, "msg": {"id": 1, "event": "stage", "stage": "Exchange 1", "status": "exchange 1 of 1", "conversationId": "c"}}
+{"dir": "out", "t": 382, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "_Fable ", "conversationId": "c"}}
+{"dir": "out", "t": 382, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "_Sol ", "conversationId": "c"}}
+{"dir": "out", "t": 388, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "responding ", "conversationId": "c"}}
+{"dir": "out", "t": 388, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "responding ", "conversationId": "c"}}
+{"dir": "out", "t": 392, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "to ", "conversationId": "c"}}
+{"dir": "out", "t": 392, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "to ", "conversationId": "c"}}
+{"dir": "out", "t": 397, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 397, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 402, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "other ", "conversationId": "c"}}
+{"dir": "out", "t": 402, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "other ", "conversationId": "c"}}
+{"dir": "out", "t": 406, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "advisor._\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 406, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "advisor._\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 412, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "**Where ", "conversationId": "c"}}
+{"dir": "out", "t": 412, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "**Where ", "conversationId": "c"}}
+{"dir": "out", "t": 419, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "they're ", "conversationId": "c"}}
+{"dir": "out", "t": 419, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "they're ", "conversationId": "c"}}
+{"dir": "out", "t": 427, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "right.** ", "conversationId": "c"}}
+{"dir": "out", "t": 427, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "right.** ", "conversationId": "c"}}
+{"dir": "out", "t": 436, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "The ", "conversationId": "c"}}
+{"dir": "out", "t": 437, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "The ", "conversationId": "c"}}
+{"dir": "out", "t": 443, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "single-writer ", "conversationId": "c"}}
+{"dir": "out", "t": 443, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "single-writer ", "conversationId": "c"}}
+{"dir": "out", "t": 449, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "assumption ", "conversationId": "c"}}
+{"dir": "out", "t": 449, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "assumption ", "conversationId": "c"}}
+{"dir": "out", "t": 453, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 453, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 459, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "load-bearing ", "conversationId": "c"}}
+{"dir": "out", "t": 459, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "load-bearing ", "conversationId": "c"}}
+{"dir": "out", "t": 464, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "and ", "conversationId": "c"}}
+{"dir": "out", "t": 464, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "and ", "conversationId": "c"}}
+{"dir": "out", "t": 471, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "I ", "conversationId": "c"}}
+{"dir": "out", "t": 471, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "I ", "conversationId": "c"}}
+{"dir": "out", "t": 476, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "did ", "conversationId": "c"}}
+{"dir": "out", "t": 476, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "did ", "conversationId": "c"}}
+{"dir": "out", "t": 481, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "not ", "conversationId": "c"}}
+{"dir": "out", "t": 481, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "not ", "conversationId": "c"}}
+{"dir": "out", "t": 486, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "check ", "conversationId": "c"}}
+{"dir": "out", "t": 486, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "check ", "conversationId": "c"}}
+{"dir": "out", "t": 491, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "it. ", "conversationId": "c"}}
+{"dir": "out", "t": 491, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "it. ", "conversationId": "c"}}
+{"dir": "out", "t": 496, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "Conceded.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 496, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "Conceded.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 501, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "**Where ", "conversationId": "c"}}
+{"dir": "out", "t": 502, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "**Where ", "conversationId": "c"}}
+{"dir": "out", "t": 507, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "I ", "conversationId": "c"}}
+{"dir": "out", "t": 507, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "I ", "conversationId": "c"}}
+{"dir": "out", "t": 512, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "disagree.** ", "conversationId": "c"}}
+{"dir": "out", "t": 512, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "disagree.** ", "conversationId": "c"}}
+{"dir": "out", "t": 517, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "They ", "conversationId": "c"}}
+{"dir": "out", "t": 517, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "They ", "conversationId": "c"}}
+{"dir": "out", "t": 522, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "treat ", "conversationId": "c"}}
+{"dir": "out", "t": 522, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "treat ", "conversationId": "c"}}
+{"dir": "out", "t": 527, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "400 ", "conversationId": "c"}}
+{"dir": "out", "t": 527, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "400 ", "conversationId": "c"}}
+{"dir": "out", "t": 535, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "rps ", "conversationId": "c"}}
+{"dir": "out", "t": 535, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "rps ", "conversationId": "c"}}
+{"dir": "out", "t": 536, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "as ", "conversationId": "c"}}
+{"dir": "out", "t": 540, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "as ", "conversationId": "c"}}
+{"dir": "out", "t": 540, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "a ", "conversationId": "c"}}
+{"dir": "out", "t": 545, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "a ", "conversationId": "c"}}
+{"dir": "out", "t": 545, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "design ", "conversationId": "c"}}
+{"dir": "out", "t": 563, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "design ", "conversationId": "c"}}
+{"dir": "out", "t": 563, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "input; ", "conversationId": "c"}}
+{"dir": "out", "t": 568, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "input; ", "conversationId": "c"}}
+{"dir": "out", "t": 568, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "it ", "conversationId": "c"}}
+{"dir": "out", "t": 573, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "it ", "conversationId": "c"}}
+{"dir": "out", "t": 573, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 577, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "is ", "conversationId": "c"}}
+{"dir": "out", "t": 577, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "an ", "conversationId": "c"}}
+{"dir": "out", "t": 582, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "an ", "conversationId": "c"}}
+{"dir": "out", "t": 582, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "estimate ", "conversationId": "c"}}
+{"dir": "out", "t": 587, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "estimate ", "conversationId": "c"}}
+{"dir": "out", "t": 587, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "nobody ", "conversationId": "c"}}
+{"dir": "out", "t": 592, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "nobody ", "conversationId": "c"}}
+{"dir": "out", "t": 592, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "measured.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 597, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "measured.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 597, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "**What ", "conversationId": "c"}}
+{"dir": "out", "t": 602, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "**What ", "conversationId": "c"}}
+{"dir": "out", "t": 603, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "would ", "conversationId": "c"}}
+{"dir": "out", "t": 611, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "would ", "conversationId": "c"}}
+{"dir": "out", "t": 611, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "settle ", "conversationId": "c"}}
+{"dir": "out", "t": 616, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "settle ", "conversationId": "c"}}
+{"dir": "out", "t": 616, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "it.** ", "conversationId": "c"}}
+{"dir": "out", "t": 621, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "it.** ", "conversationId": "c"}}
+{"dir": "out", "t": 621, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "One ", "conversationId": "c"}}
+{"dir": "out", "t": 627, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "One ", "conversationId": "c"}}
+{"dir": "out", "t": 627, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "hour ", "conversationId": "c"}}
+{"dir": "out", "t": 632, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "hour ", "conversationId": "c"}}
+{"dir": "out", "t": 632, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "of ", "conversationId": "c"}}
+{"dir": "out", "t": 636, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "of ", "conversationId": "c"}}
+{"dir": "out", "t": 636, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "production ", "conversationId": "c"}}
+{"dir": "out", "t": 643, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "production ", "conversationId": "c"}}
+{"dir": "out", "t": 643, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "write ", "conversationId": "c"}}
+{"dir": "out", "t": 648, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "write ", "conversationId": "c"}}
+{"dir": "out", "t": 648, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "traces.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 653, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "traces.\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 653, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "_(canned ", "conversationId": "c"}}
+{"dir": "out", "t": 660, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "_(canned ", "conversationId": "c"}}
+{"dir": "out", "t": 660, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "text ", "conversationId": "c"}}
+{"dir": "out", "t": 668, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "text ", "conversationId": "c"}}
+{"dir": "out", "t": 668, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "from ", "conversationId": "c"}}
+{"dir": "out", "t": 677, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "from ", "conversationId": "c"}}
+{"dir": "out", "t": 677, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "--fake; ", "conversationId": "c"}}
+{"dir": "out", "t": 685, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "--fake; ", "conversationId": "c"}}
+{"dir": "out", "t": 685, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "no ", "conversationId": "c"}}
+{"dir": "out", "t": 690, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "no ", "conversationId": "c"}}
+{"dir": "out", "t": 690, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "model ", "conversationId": "c"}}
+{"dir": "out", "t": 694, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "model ", "conversationId": "c"}}
+{"dir": "out", "t": 694, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "was ", "conversationId": "c"}}
+{"dir": "out", "t": 699, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "was ", "conversationId": "c"}}
+{"dir": "out", "t": 699, "msg": {"id": 1, "event": "delta", "speaker": "Fable", "text": "called)_", "conversationId": "c"}}
+{"dir": "out", "t": 704, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "called)_", "conversationId": "c"}}
+{"dir": "out", "t": 710, "msg": {"id": 1, "event": "message", "speaker": "Fable", "stage": "Exchange 1", "text": "_Fable responding to the other advisor._\n\n**Where they're right.** The single-writer assumption is load-bearing and I did not check it. Conceded.\n\n**Where I disagree.** They treat 400 rps as a design input; it is an estimate nobody measured.\n\n**What would settle it.** One hour of production write traces.\n\n_(canned text from --fake; no model was called)_", "narration": [], "full": "_Fable responding to the other advisor._\n\n**Where they're right.** The single-writer assumption is load-bearing and I did not check it. Conceded.\n\n**Where I disagree.** They treat 400 rps as a design input; it is an estimate nobody measured.\n\n**What would settle it.** One hour of production write traces.\n\n_(canned text from --fake; no model was called)_", "cost": null, "model": "fake", "tokens": null, "conversationId": "c"}}
+{"dir": "out", "t": 710, "msg": {"id": 1, "event": "message", "speaker": "Sol", "stage": "Exchange 1", "text": "_Sol responding to the other advisor._\n\n**Where they're right.** The single-writer assumption is load-bearing and I did not check it. Conceded.\n\n**Where I disagree.** They treat 400 rps as a design input; it is an estimate nobody measured.\n\n**What would settle it.** One hour of production write traces.\n\n_(canned text from --fake; no model was called)_", "narration": [], "full": "_Sol responding to the other advisor._\n\n**Where they're right.** The single-writer assumption is load-bearing and I did not check it. Conceded.\n\n**Where I disagree.** They treat 400 rps as a design input; it is an estimate nobody measured.\n\n**What would settle it.** One hour of production write traces.\n\n_(canned text from --fake; no model was called)_", "cost": null, "model": "fake", "tokens": null, "conversationId": "c"}}
+{"dir": "out", "t": 711, "msg": {"id": 1, "event": "done", "status": "complete", "calls": 4, "cost": 0.0, "seconds": 0.6, "conversationId": "c"}}

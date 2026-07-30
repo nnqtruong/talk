@@ -1,0 +1,18 @@
+{"dir": "out", "t": 86, "msg": {"event": "ready", "protocolVersion": 1, "protocolStatus": "draft", "backendVersion": "0.1.0", "capabilities": ["ask", "cancel", "cancelAck", "attach", "reset", "forget", "sessions", "probe", "ping", "statusModel", "dataRoot", "providerVersions"], "fake": true, "providers": {"claude": {"path": "", "version": "", "auth": {"supported": false}, "isolationMissing": []}, "codex": {"path": "", "version": "", "auth": {"supported": false}}}, "cwd": "/Users/nguyentruong/dUET/talk", "dataRoot": "/private/var/folders/j5/xgvw0h2n5vl191j6mlxsgttc0000gn/T/tmpcm28oh6w", "sessionsDir": "/private/var/folders/j5/xgvw0h2n5vl191j6mlxsgttc0000gn/T/tmpcm28oh6w/sessions", "syncWarning": ""}}
+{"dir": "in", "t": 102, "msg": {"id": 1, "cmd": "ask", "conversationId": "c", "question": "[[fail:Fable]] does this hold?", "settings": {"profile": "general", "rounds": 0}}}
+{"dir": "out", "t": 104, "msg": {"id": 1, "event": "start", "calls": 2, "plan": "parallel, 0 exchange(s)", "profile": "general", "personas": true, "fable": {"model": "config", "effort": "config"}, "sol": {"model": "config", "effort": "config"}, "conversationId": "c"}}
+{"dir": "out", "t": 104, "msg": {"id": 1, "event": "stage", "stage": "Independent answer", "status": "both answering independently", "conversationId": "c"}}
+{"dir": "out", "t": 104, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "_Sol's ", "conversationId": "c"}}
+{"dir": "out", "t": 109, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "independent ", "conversationId": "c"}}
+{"dir": "out", "t": 114, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "answer._\n\n", "conversationId": "c"}}
+{"dir": "out", "t": 119, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "I'd ", "conversationId": "c"}}
+{"dir": "out", "t": 124, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "extract ", "conversationId": "c"}}
+{"dir": "out", "t": 129, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "the ", "conversationId": "c"}}
+{"dir": "out", "t": 134, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "module ", "conversationId": "c"}}
+{"dir": "out", "t": 139, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "behind ", "conversationId": "c"}}
+{"dir": "out", "t": 144, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "an ", "conversationId": "c"}}
+{"dir": "out", "t": 149, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "adapter ", "conversationId": "c"}}
+{"dir": "out", "t": 154, "msg": {"id": 1, "event": "delta", "speaker": "Sol", "text": "rather ", "conversationId": "c"}}
+{"dir": "out", "t": 159, "msg": {"id": 1, "event": "error", "code": "provider", "message": "Fable: injected provider failure (fake)", "speaker": "Fable", "conversationId": "c"}}
+{"dir": "out", "t": 159, "msg": {"id": 1, "event": "error", "code": "provider", "message": "Sol: wound down: the other speaker failed", "speaker": "Sol", "conversationId": "c"}}
+{"dir": "out", "t": 159, "msg": {"id": 1, "event": "done", "status": "failed", "calls": 2, "cost": 0.0, "seconds": 0.1, "reason": "Fable: injected provider failure (fake)", "code": "provider", "conversationId": "c"}}

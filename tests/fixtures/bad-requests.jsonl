@@ -1,0 +1,11 @@
+{"dir": "out", "t": 82, "msg": {"event": "ready", "protocolVersion": 1, "protocolStatus": "draft", "backendVersion": "0.1.0", "capabilities": ["ask", "cancel", "cancelAck", "attach", "reset", "forget", "sessions", "probe", "ping", "statusModel", "dataRoot", "providerVersions"], "fake": true, "providers": {"claude": {"path": "", "version": "", "auth": {"supported": false}, "isolationMissing": []}, "codex": {"path": "", "version": "", "auth": {"supported": false}}}, "cwd": "/Users/nguyentruong/dUET/talk", "dataRoot": "/private/var/folders/j5/xgvw0h2n5vl191j6mlxsgttc0000gn/T/tmpja2rtgh_", "sessionsDir": "/private/var/folders/j5/xgvw0h2n5vl191j6mlxsgttc0000gn/T/tmpja2rtgh_/sessions", "syncWarning": ""}}
+{"dir": "in", "t": 99, "msg": {"_raw": "this is not json"}}
+{"dir": "out", "t": 99, "msg": {"event": "error", "code": "bad-json", "message": "bad JSON: this is not json"}}
+{"dir": "in", "t": 123, "msg": {"id": 2, "cmd": "frobnicate"}}
+{"dir": "out", "t": 123, "msg": {"event": "error", "code": "unknown-command", "message": "unknown cmd 'frobnicate'", "id": 2}}
+{"dir": "in", "t": 153, "msg": {"id": 3, "cmd": "ask", "conversationId": "c", "question": "q", "settings": {"mode": "bogus"}}}
+{"dir": "out", "t": 154, "msg": {"id": 3, "event": "done", "status": "failed", "calls": 0, "cost": 0.0, "seconds": 0.0, "reason": "setting 'mode' must be one of parallel, dialogue", "code": "invalid-settings", "conversationId": "c"}}
+{"dir": "in", "t": 183, "msg": {"id": 4, "cmd": "ask", "conversationId": "c", "question": "  "}}
+{"dir": "out", "t": 184, "msg": {"id": 4, "event": "done", "status": "failed", "calls": 0, "cost": 0.0, "seconds": 0.0, "reason": "empty question", "code": "invalid-request", "conversationId": "c"}}
+{"dir": "in", "t": 212, "msg": {"id": 5, "cmd": "ping"}}
+{"dir": "out", "t": 212, "msg": {"event": "pong", "id": 5}}
