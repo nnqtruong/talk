@@ -1,4 +1,4 @@
-# Duet — Fable × Sol in VS Code
+# Duet: Agents Committee — Fable × Sol in VS Code
 
 Ask one question, get two independent minds: **Fable** (Claude Code) and
 **Sol** (Codex) answer separately, then critique each other — live, in a VS

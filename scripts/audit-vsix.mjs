@@ -17,6 +17,7 @@ const REQUIRED = [
   "extension/personas/fable.md",
   "extension/personas/sol.md",
   "extension/dist/extension.js",
+  "extension/assets/icon.png",
   "extension/media/main.js",
   "extension/media/main.css",
   "extension/docs/privacy.md",

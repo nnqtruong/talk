@@ -1,9 +1,10 @@
 {
   "name": "duet-conversations",
-  "displayName": "Duet — Fable × Sol (OWNER DECISION: final name)",
+  "displayName": "Duet: Agents Committee",
   "description": "Two models, two subscriptions, one question: Claude Code (Fable) and Codex (Sol) answer independently and critique each other. No API keys — your existing logins only.",
   "version": "0.1.0",
-  "publisher": "owner-decision-pending",
+  "publisher": "nnqtruong",
+  "icon": "assets/icon.png",
   "private": true,
   "license": "SEE LICENSE — OWNER DECISION PENDING (issue #1)",
   "repository": {
@@ -156,6 +157,7 @@
   },
   "files": [
     "dist/extension.js",
+    "assets/icon.png",
     "media/**",
     "serve.py",
     "chat.py",
