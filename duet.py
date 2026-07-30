@@ -28,6 +28,7 @@ import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 import time
 from dataclasses import dataclass, field
@@ -92,6 +93,102 @@ class DuetError(Exception):
 
 
 # ----------------------------------------------------------------------
+# subscriptions only - never API keys
+# ----------------------------------------------------------------------
+#
+# Both CLIs authenticate through their own login flows (Claude Pro/Max via
+# `claude`, ChatGPT via `codex login`). If an API key variable leaks into the
+# child environment, the Claude CLI silently switches from the subscription to
+# per-token API billing - same output, different bill, no warning. Stripping
+# these is therefore a product guarantee, not tidiness.
+
+API_KEY_ENV_VARS = (
+    "ANTHROPIC_API_KEY",
+    "ANTHROPIC_AUTH_TOKEN",
+    "OPENAI_API_KEY",
+    "OPENAI_ORG_ID",
+    "AZURE_OPENAI_API_KEY",
+)
+
+
+def subscription_env() -> dict[str, str]:
+    """Child environment for both CLIs: logged-in subscriptions, no API keys."""
+    env = {k: v for k, v in os.environ.items() if k not in API_KEY_ENV_VARS}
+    env.update({"NO_COLOR": "1", "TERM": "dumb", "PAGER": "cat"})
+    return env
+
+
+# Claude Code flags that pin the run to read-only, isolated, non-persistent
+# behavior. `--allowedTools`/`--disallowedTools` alone are permission policy;
+# these actually shrink what the run can reach:
+#   --tools               restricts the built-in toolset itself
+#   --strict-mcp-config   ignores the user's MCP servers (write-capable ones too)
+#   --setting-sources ""  drops user/project/local settings and their allowlists
+#   --no-session-persistence  print-mode runs leave nothing resumable behind
+# Verified accepted on claude 2.1.72 (the PATH binary) on 2026-07-30.
+CLAUDE_ISOLATION_FLAGS = (
+    "--tools",
+    "--strict-mcp-config",
+    "--setting-sources",
+    "--no-session-persistence",
+)
+
+_HELP_CACHE: dict[str, str] = {}
+
+
+def _cli_help(exe: str) -> str:
+    if exe not in _HELP_CACHE:
+        try:
+            proc = subprocess.run([exe, "--help"], capture_output=True,
+                                  text=True, timeout=15, env=subscription_env())
+            _HELP_CACHE[exe] = proc.stdout + proc.stderr
+        except (OSError, subprocess.TimeoutExpired):
+            _HELP_CACHE[exe] = ""
+    return _HELP_CACHE[exe]
+
+
+def missing_isolation_flags(exe: str) -> list[str]:
+    """Isolation flags this claude binary does not advertise. Non-empty means
+    the read-only guarantee cannot be pinned, and the caller must fail closed
+    rather than run with silently weaker flags."""
+    text = _cli_help(exe)
+    if not text:
+        return list(CLAUDE_ISOLATION_FLAGS)
+    return [flag for flag in CLAUDE_ISOLATION_FLAGS if flag not in text]
+
+
+READ_ONLY_TOOLS = "Read,Glob,Grep"
+
+
+def claude_isolation_argv() -> list[str]:
+    """The full read-only pin for a claude run, shared by both output modes.
+
+    Tool restriction and permission policy are deliberately both present: the
+    permission allow/deny pair stays as defense in depth even though --tools
+    already shrinks the set, because the two mechanisms fail independently.
+    """
+    return [
+        "--tools", READ_ONLY_TOOLS,
+        "--allowedTools", READ_ONLY_TOOLS,
+        "--disallowedTools", "Write,Edit,NotebookEdit,Bash,WebFetch,WebSearch,Task",
+        "--strict-mcp-config",
+        "--setting-sources", "",
+        "--no-session-persistence",
+    ]
+
+
+def cli_version(exe: str) -> str:
+    """First line of `exe --version`, or "". Never raises: version display is
+    diagnostic, and a CLI that cannot answer is reported as unknown, not fatal."""
+    try:
+        proc = subprocess.run([exe, "--version"], capture_output=True,
+                              text=True, timeout=10, env=subscription_env())
+        return (proc.stdout or proc.stderr).strip().splitlines()[0][:120] if (proc.stdout or proc.stderr).strip() else ""
+    except (OSError, subprocess.TimeoutExpired):
+        return ""
+
+
+# ----------------------------------------------------------------------
 # the two speakers
 # ----------------------------------------------------------------------
 
@@ -136,8 +233,7 @@ class Speaker:
             argv = [
                 exe, "-p",
                 "--output-format", "json",
-                "--allowedTools", "Read,Glob,Grep",
-                "--disallowedTools", "Write,Edit,NotebookEdit,Bash,WebFetch",
+                *claude_isolation_argv(),
             ]
             if self.model:
                 argv += ["--model", self.model]
@@ -181,8 +277,7 @@ class Speaker:
                 "--output-format", "stream-json",
                 "--include-partial-messages",
                 "--verbose",  # required by the CLI for stream-json
-                "--allowedTools", "Read,Glob,Grep",
-                "--disallowedTools", "Write,Edit,NotebookEdit,Bash,WebFetch",
+                *claude_isolation_argv(),
             ]
             if self.model:
                 argv += ["--model", self.model]
@@ -231,7 +326,7 @@ async def ask(speaker: Speaker, prompt: str, *, cwd: Path, scratch: Path, timeou
     if out_file is not None:
         out_file.unlink(missing_ok=True)
 
-    env = {**os.environ, "NO_COLOR": "1", "TERM": "dumb", "PAGER": "cat"}
+    env = subscription_env()
     started = time.monotonic()
     proc = await asyncio.create_subprocess_exec(
         *argv,
