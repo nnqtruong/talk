@@ -1,0 +1,183 @@
+{
+  "name": "duet-conversations",
+  "displayName": "Duet: Agents Committee",
+  "description": "Two models, two subscriptions, one question: Claude Code (Fable) and Codex (Sol) answer independently and critique each other. No API keys — your existing logins only.",
+  "version": "0.1.0",
+  "publisher": "nnqtruong",
+  "icon": "assets/icon.png",
+  "private": true,
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nnqtruong/talk.git"
+  },
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "AI",
+    "Chat"
+  ],
+  "keywords": [
+    "claude",
+    "codex",
+    "multi-agent",
+    "second opinion",
+    "code review"
+  ],
+  "homepage": "https://github.com/nnqtruong/talk#readme",
+  "bugs": {
+    "url": "https://github.com/nnqtruong/talk/issues"
+  },
+  "extensionKind": [
+    "workspace"
+  ],
+  "main": "./dist/extension.js",
+  "capabilities": {
+    "virtualWorkspaces": {
+      "supported": false,
+      "description": "Duet spawns local CLIs and reads the local filesystem; virtual workspaces are out of scope for v0.1."
+    },
+    "untrustedWorkspaces": {
+      "supported": false,
+      "description": "Duet sends workspace content to two model providers via their local CLIs. It stays disabled until the workspace is trusted."
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "duet.openConversation",
+        "title": "Duet: Open Conversation"
+      },
+      {
+        "command": "duet.checkSetup",
+        "title": "Duet: Check Setup"
+      },
+      {
+        "command": "duet.restoreConversation",
+        "title": "Duet: Restore Conversation"
+      }
+    ],
+    "configuration": {
+      "title": "Duet",
+      "properties": {
+        "duet.pythonPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Python 3.10+ interpreter used for the bundled backend. Empty = auto-detect (`python3`/`python`, `py -3` on Windows)."
+        },
+        "duet.claudePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Claude Code CLI executable. Empty = `claude` on PATH. The resolved path and version are shown by **Duet: Check Setup** — machines often carry more than one install."
+        },
+        "duet.codexPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Codex CLI executable. Empty = auto-detect (PATH, ChatGPT.app, VS Code extension)."
+        },
+        "duet.mode": {
+          "type": "string",
+          "enum": ["parallel", "dialogue"],
+          "default": "parallel",
+          "description": "How the two speakers talk: independent answers plus critique rounds, or sequential turn-taking."
+        },
+        "duet.profile": {
+          "type": "string",
+          "enum": ["software", "general"],
+          "default": "software",
+          "description": "software: repository-grounded answers (needs an open folder). general: any question, no repository access."
+        },
+        "duet.personas": {
+          "type": "boolean",
+          "default": true,
+          "description": "Give each speaker its lens (systems vs. build). Off = byte-identical prompts."
+        },
+        "duet.rounds": {
+          "type": "integer",
+          "default": 1,
+          "minimum": 0,
+          "maximum": 8,
+          "description": "Parallel mode: critique rounds after the independent answers."
+        },
+        "duet.turns": {
+          "type": "integer",
+          "default": 6,
+          "minimum": 1,
+          "maximum": 24,
+          "description": "Dialogue mode: total turns."
+        },
+        "duet.first": {
+          "type": "string",
+          "enum": ["fable", "sol"],
+          "default": "fable",
+          "description": "Dialogue mode: who opens."
+        },
+        "duet.synthesizer": {
+          "type": "string",
+          "enum": ["none", "claude", "codex"],
+          "default": "none",
+          "description": "Who writes a final synthesis, if anyone."
+        },
+        "duet.claudeModel": {
+          "type": "string",
+          "default": "",
+          "description": "Model override for Fable. Empty = the CLI's own configuration. Applies to Duet runs only; ~/.claude settings are never modified."
+        },
+        "duet.claudeEffort": {
+          "type": "string",
+          "enum": ["", "low", "medium", "high", "xhigh", "max"],
+          "default": "",
+          "description": "Effort override for Fable. Applies to Duet runs only."
+        },
+        "duet.codexModel": {
+          "type": "string",
+          "default": "",
+          "description": "Model override for Sol. Applies to Duet runs only; ~/.codex config is never modified."
+        },
+        "duet.codexEffort": {
+          "type": "string",
+          "default": "",
+          "description": "Reasoning-effort override for Sol. Applies to Duet runs only."
+        },
+        "duet.timeout": {
+          "type": "integer",
+          "default": 900,
+          "minimum": 30,
+          "maximum": 3600,
+          "description": "Per-call timeout in seconds."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "check": "tsc --noEmit -p tsconfig.json && npm run build",
+    "build": "node esbuild.mjs",
+    "watch": "node esbuild.mjs --watch",
+    "test:unit": "tsc -p tsconfig.test.json && node --test \"out-test/test/*.test.js\"",
+    "test:py": "python3 -m unittest discover -s tests",
+    "package:vsix": "npm run check && vsce package --no-dependencies",
+    "audit:vsix": "node scripts/audit-vsix.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "@types/vscode": "^1.90.0",
+    "@vscode/vsce": "^3.1.0",
+    "esbuild": "^0.23.0",
+    "typescript": "^5.5.0"
+  },
+  "files": [
+    "dist/extension.js",
+    "LICENSE",
+    "assets/icon.png",
+    "media/**",
+    "serve.py",
+    "chat.py",
+    "duet.py",
+    "sessions.py",
+    "personas/**",
+    "docs/protocol-v1.md",
+    "docs/privacy.md",
+    "CHANGELOG.md"
+  ]
+}

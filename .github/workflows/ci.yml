@@ -1,0 +1,72 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# Zero real Claude/Codex calls anywhere in CI: every backend test runs --fake,
+# and the audit proves no credentials or transcripts ship.
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - name: Python protocol/session suite (fake backend, temp storage only)
+        run: python -m unittest discover -s tests -v
+      - name: chat.py selftest
+        run: python chat.py --selftest
+      - name: Fixtures are reproducible from the fake backend
+        run: python scripts/capture_fixtures.py
+      - run: npm ci
+      - name: Typecheck + bundle
+        run: npm run check
+      - name: TypeScript unit + live fake-backend tests
+        run: npm run test:unit
+
+  package:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.10"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+      - run: npm ci
+      - name: Build VSIX candidate
+        run: npm run package:vsix
+      - name: Audit VSIX contents (required assets in, private/dev artifacts out)
+        run: node scripts/audit-vsix.mjs *.vsix
+      - name: Prove the audit fails on forbidden content
+        run: |
+          set -e
+          cp *.vsix probe.zip
+          mkdir -p probe && cd probe && unzip -q ../probe.zip
+          mkdir -p extension/__pycache__ && echo x > extension/__pycache__/evil.pyc
+          zip -qr ../tampered.vsix extension \[Content_Types\].xml extension.vsixmanifest
+          cd ..
+          if node scripts/audit-vsix.mjs tampered.vsix; then
+            echo "audit failed to catch forbidden content" && exit 1
+          fi
+      - name: Upload candidate VSIX tied to this commit
+        uses: actions/upload-artifact@v4
+        with:
+          name: duet-vsix-${{ github.sha }}
+          path: "*.vsix"
+          if-no-files-found: error

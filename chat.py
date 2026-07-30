@@ -325,6 +325,11 @@ class StreamResult:
     tokens: dict[str, Any] | None = None
     thread_id: str = ""
     error: str = ""
+    # Why the run ended abnormally: "" (it didn't, or the provider failed),
+    # "cancelled" (the user asked), "aborted" (duet wound this speaker down
+    # because a sibling failed). Kept distinct from `error` so an internal
+    # teardown can never masquerade as a user cancellation - see #2.
+    cause: str = ""
     # Codex emits several agent_message items per turn: narration first ("I'll
     # inspect the repository..."), then the real answer. Kept separate so they can
     # be rendered distinctly instead of glued into one run-on paragraph.
@@ -340,14 +345,39 @@ async def stream_speaker(
     fake: bool,
     on_delta: Callable[[str], None],
     cancel: threading.Event,
+    abort: threading.Event | None = None,
 ) -> StreamResult:
+    """Run one speaker. `cancel` is the user's stop; `abort` is duet's own
+    "the sibling failed, wind this one down" signal. They terminate the process
+    identically but record different causes - conflating them is the ambiguity
+    issue #2 exists to remove."""
     result = StreamResult()
 
     if fake:
+        # Test hooks, active only in --fake mode: a prompt containing
+        # [[fail:Name]] makes that speaker fail like a provider error, and
+        # [[slow:Name]] makes it idle long enough to be cancelled or aborted.
+        # This is how the protocol suite exercises failure paths with zero calls.
+        if f"[[fail:{speaker.name}]]" in prompt:
+            await asyncio.sleep(0.05)
+            result.error = "injected provider failure (fake)"
+            return result
+        if f"[[slow:{speaker.name}]]" in prompt:
+            for _ in range(600):
+                if cancel.is_set():
+                    result.error, result.cause = "interrupted", "cancelled"
+                    return result
+                if abort is not None and abort.is_set():
+                    result.error, result.cause = "wound down: the other speaker failed", "aborted"
+                    return result
+                await asyncio.sleep(0.05)
         body = duet._canned(speaker, prompt)
         for chunk in re.findall(r"\S+\s*", body):
             if cancel.is_set():
-                result.error = "interrupted"
+                result.error, result.cause = "interrupted", "cancelled"
+                return result
+            if abort is not None and abort.is_set():
+                result.error, result.cause = "wound down: the other speaker failed", "aborted"
                 return result
             on_delta(chunk)
             await asyncio.sleep(0.004)
@@ -355,7 +385,7 @@ async def stream_speaker(
         return result
 
     argv = speaker.stream_command(cwd=repo)
-    env = {**os.environ, "NO_COLOR": "1", "TERM": "dumb", "PAGER": "cat"}
+    env = duet.subscription_env()
     try:
         proc = await asyncio.create_subprocess_exec(
             *argv,
@@ -395,7 +425,12 @@ async def stream_speaker(
         if cancel.is_set():
             task.cancel()
             _kill(proc)
-            result.error = "interrupted"
+            result.error, result.cause = "interrupted", "cancelled"
+            return result
+        if abort is not None and abort.is_set():
+            task.cancel()
+            _kill(proc)
+            result.error, result.cause = "wound down: the other speaker failed", "aborted"
             return result
         if time.monotonic() > deadline:
             task.cancel()
@@ -1238,6 +1273,9 @@ def selftest() -> int:
 
     for kind in ("claude", "codex"):
         speaker = duet.Speaker("X", kind, "claude" if kind == "claude" else duet.find_codex(None))
+        # The selftest checks argv *shape*; it must pass on machines (CI) where
+        # neither CLI is installed, so resolution is stubbed.
+        speaker.resolve = lambda kind=kind: f"/selftest/{kind}"  # type: ignore[method-assign]
         argv = speaker.stream_command(cwd=Path("/tmp"))
         needed = ["--output-format", "stream-json", "--include-partial-messages", "--verbose"] \
             if kind == "claude" else ["exec", "--json", "--sandbox", "read-only"]
