@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:  # reused as the gate by release.yml and publish.yml
 
 # Zero real Claude/Codex calls anywhere in CI: every backend test runs --fake,
 # and the audit proves no credentials or transcripts ship.
