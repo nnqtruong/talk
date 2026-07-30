@@ -6,6 +6,7 @@ suite also pins the encoding contract on every platform it runs on.
 """
 
 import json
+import os
 import queue
 import subprocess
 import sys
@@ -30,8 +31,11 @@ class Backend:
              str(ROOT / "serve.py"), "--fake", "--data-root", data_root],
             stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
             cwd=str(ROOT), text=True, encoding="utf-8",
-            env={"PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8",
-                 "PATH": "/usr/bin:/bin", "SYSTEMROOT": r"C:\Windows"},
+            # Inherit the real environment (Windows Python needs SystemRoot,
+            # APPDATA, TEMP, ... to even start) and overlay the same encoding
+            # contract the extension supervisor pins.
+            env={**os.environ, "PYTHONUTF8": "1", "PYTHONIOENCODING": "utf-8",
+                 "PYTHONDONTWRITEBYTECODE": "1"},
         )
         self.events: list[dict] = []
         self.queue: queue.Queue = queue.Queue()

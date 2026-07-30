@@ -18,6 +18,17 @@
     "AI",
     "Chat"
   ],
+  "keywords": [
+    "claude",
+    "codex",
+    "multi-agent",
+    "second opinion",
+    "code review"
+  ],
+  "homepage": "https://github.com/nnqtruong/talk#readme",
+  "bugs": {
+    "url": "https://github.com/nnqtruong/talk/issues"
+  },
   "extensionKind": [
     "workspace"
   ],

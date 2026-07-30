@@ -1273,6 +1273,9 @@ def selftest() -> int:
 
     for kind in ("claude", "codex"):
         speaker = duet.Speaker("X", kind, "claude" if kind == "claude" else duet.find_codex(None))
+        # The selftest checks argv *shape*; it must pass on machines (CI) where
+        # neither CLI is installed, so resolution is stubbed.
+        speaker.resolve = lambda kind=kind: f"/selftest/{kind}"  # type: ignore[method-assign]
         argv = speaker.stream_command(cwd=Path("/tmp"))
         needed = ["--output-format", "stream-json", "--include-partial-messages", "--verbose"] \
             if kind == "claude" else ["exec", "--json", "--sandbox", "read-only"]

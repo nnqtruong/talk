@@ -22,7 +22,7 @@ jobs:
           python-version: "3.10"
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
       - name: Python protocol/session suite (fake backend, temp storage only)
         run: python -m unittest discover -s tests -v
@@ -46,7 +46,7 @@ jobs:
           python-version: "3.10"
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
       - run: npm ci
       - name: Build VSIX candidate

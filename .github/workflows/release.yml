@@ -2,7 +2,8 @@ name: release
 
 # Manually approved, tag-driven release (#11). Packages the exact tested
 # commit, attaches the VSIX and its SHA-256 to a draft GitHub Release for the
-# owner to publish. Never publishes to the Marketplace.
+# owner to publish. Marketplace publication is the separate, also-manual
+# publish-marketplace workflow.
 
 on:
   workflow_dispatch:
@@ -29,7 +30,7 @@ jobs:
           python-version: "3.10"
       - uses: actions/setup-node@v4
         with:
-          node-version: "20"
+          node-version: "22"
           cache: npm
       - run: npm ci
       - run: npm run package:vsix

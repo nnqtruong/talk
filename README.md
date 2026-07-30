@@ -21,6 +21,12 @@ so nothing can silently bill outside your plans.
 
 ## Install
 
+**From the Marketplace** (once the first publish lands): search
+“Duet: Agents Committee” in the Extensions view, or
+`code --install-extension nnqtruong.duet-conversations`.
+
+**From a release VSIX:**
+
 1. Download the `.vsix` and `SHA256SUMS.txt` from the
    [GitHub Releases page](https://github.com/nnqtruong/talk/releases). Verify:
    `shasum -a 256 -c SHA256SUMS.txt`.
@@ -87,8 +93,8 @@ boundary: [docs/privacy.md](docs/privacy.md).
 
 Desktop VS Code only; external Python and vendor CLIs required; one ask at a
 time (serialized queue); Codex does not stream; history is stored locally and
-unredacted with no retention automation; no auto-update — releases are manual
-VSIX installs; no Marketplace listing.
+unredacted with no retention automation; Marketplace installs auto-update,
+VSIX installs do not.
 
 ## License and contributing
 
